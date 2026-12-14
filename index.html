@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB — Ilham Bintang | English Literature & Visual Storytelling Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #0C0E36;
+      --navy-surface: #13164B;
+      --navy-elevated: #1A1E63;
+      --navy-card: #101342;
+      --peach: #FCE0BD;
+      --peach-bright: #FFF0DC;
+      --peach-muted: rgba(252, 224, 189, 0.74);
+      --peach-dim: rgba(252, 224, 189, 0.45);
+      --border-line: rgba(252, 224, 189, 0.16);
+      --border-strong: rgba(252, 224, 189, 0.35);
+      --font-display: 'Anton', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--navy-deep);
+      color: var(--peach);
+      font-family: var(--font-sans);
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--navy-deep);
+      background-image:
+        linear-gradient(to right, rgba(252, 224, 189, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(252, 224, 189, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      color: var(--peach);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--peach);
+      color: var(--navy-deep);
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--peach);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Navigation */
+    header.site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+      background: rgba(12, 14, 54, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--peach);
+    }
+
+    .brand-monogram {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      background: var(--peach);
+      color: var(--navy-deep);
+      padding: 0.15rem 0.55rem;
+      line-height: 1.1;
+      border-radius: 2px;
+    }
+
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--peach-muted);
+    }
+
+    nav.desktop-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav.desktop-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--peach-muted);
+      text-decoration: none;
+      padding: 0.42rem 0.62rem;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav.desktop-links a:hover,
+    nav.desktop-links a.active {
+      color: var(--navy-deep);
+      background: var(--peach);
+      border-color: var(--peach);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--peach);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      background: var(--navy-surface);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 1rem 1.5rem;
+      gap: 0.5rem;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--peach);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    @media (max-width: 1024px) {
+      nav.desktop-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-block;
+      }
+    }
+
+    /* Container & Telemetry Frame */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-block {
+      padding: 5.5rem 0;
+      border-bottom: 1px solid var(--border-line);
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--peach-muted);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      letter-spacing: 0.02em;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--peach);
+    }
+
+    .section-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--peach-muted);
+      max-width: 440px;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .section-subtitle {
+        text-align: left;
+      }
+    }
+
+    /* Telemetry Box with Corner Crosshairs */
+    .t-card {
+      background: var(--navy-surface);
+      border: 1px solid var(--border-line);
+      padding: 1.75rem;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .t-card:hover {
+      border-color: var(--border-strong);
+      background: var(--navy-elevated);
+    }
+
+    .t-card::before,
+    .t-card::after {
+      content: '+';
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--peach-dim);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .t-card::before {
+      top: 6px;
+      left: 8px;
+    }
+
+    .t-card::after {
+      bottom: 6px;
+      right: 8px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: var(--peach);
+      color: var(--navy-deep);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1.45rem;
+      border: 1px solid var(--peach);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--peach-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(252, 224, 189, 0.22);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: transparent;
+      color: var(--peach);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.82rem 1.35rem;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(252, 224, 189, 0.12);
+      border-color: var(--peach);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.7rem;
+    }
+
+    /* ================= SECTION 1: HERO ================= */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 5.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+
+    /* Giant Background Kinetic Marquee */
+    .bg-marquee-wrap {
+      position: absolute;
+      top: 13%;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.075;
+      user-select: none;
+    }
+
+    .bg-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .bg-marquee-text {
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 15vw, 13.5rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-right: 2.5rem;
+      color: var(--peach);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding-top: 2rem;
+      padding-bottom: 2.5rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(252, 224, 189, 0.1);
+      border: 1px solid var(--border-strong);
+      padding: 0.4rem 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--peach);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8.2vw, 6.8rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--peach);
+      margin-bottom: 1rem;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-mono);
+      font-size: clamp(0.85rem, 1.35vw, 1rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--peach-bright);
+      border-left: 3px solid var(--peach);
+      padding-left: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-intro {
+      font-size: 1.02rem;
+      color: var(--peach-muted);
+      max-width: 600px;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      max-width: 600px;
+    }
+
+    .tele-stat {
+      background: rgba(19, 22, 75, 0.78);
+      border: 1px solid var(--border-line);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .tele-stat span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--peach-dim);
+    }
+
+    .tele-stat strong {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--peach);
+    }
+
+    /* Right Hero Column: Portrait + Interactive Color Monitor */
+    .hero-visual-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .portrait-card {
+      background: var(--navy-surface);
+      border: 1px solid var(--border-strong);
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 124px 1fr;
+      gap: 1.1rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .portrait-frame {
+      width: 124px;
+      height: 148px;
+      background: var(--navy-deep);
+      border: 1px solid var(--peach);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.5rem;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #13164B 0%, #0C0E36 100%);
+    }
+
+    .portrait-fallback .mono-big {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--peach);
+    }
+
+    .portrait-fallback span {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--peach-dim);
+      margin-top: 0.25rem;
+    }
+
+    .portrait-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .portrait-info p {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--peach-muted);
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    /* 3D Interactive Grading Monitor */
+    .monitor-card {
+      background: var(--navy-surface);
+      border: 1px solid var(--border-strong);
+      padding: 1rem;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      position: relative;
+    }
+
+    .monitor-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--peach-muted);
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-line);
+    }
+
+    .monitor-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #070821;
+      border: 1px solid var(--border-line);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .monitor-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .monitor-missing-msg {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--peach-muted);
+      gap: 0.45rem;
+    }
+
+    .monitor-hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(to top, rgba(12,14,54,0.72) 0%, transparent 35%, rgba(12,14,54,0.45) 100%);
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--peach);
+    }
+
+    .monitor-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .lut-group, .frame-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .chip-btn {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.32rem 0.58rem;
+      background: var(--navy-deep);
+      color: var(--peach-muted);
+      border: 1px solid var(--border-line);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn:hover,
+    .chip-btn.active {
+      background: var(--peach);
+      color: var(--navy-deep);
+      border-color: var(--peach);
+      font-weight: 700;
+    }
+
+    /* Bottom Hero Ticker */
+    .hero-ticker {
+      position: relative;
+      z-index: 3;
+      background: var(--peach);
+      color: var(--navy-deep);
+      padding: 0.65rem 0;
+      overflow: hidden;
+      border-top: 1px solid var(--navy-deep);
+      cursor: ew-resize;
+      user-select: none;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .ticker-item {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-right: 2.2rem;
+    }
+
+    /* ================= SECTION 2: ABOUT ME ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .branding-quote-box {
+      background: var(--peach);
+      color: var(--navy-deep);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .branding-quote-box .q-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.6rem;
+      opacity: 0.8;
+    }
+
+    .branding-quote-box blockquote {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .about-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 640px) {
+      .about-subgrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-card-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--peach-dim);
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .meta-card-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--peach);
+      margin-bottom: 0.55rem;
+    }
+
+    .meta-card-text {
+      font-size: 0.92rem;
+      color: var(--peach-muted);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .pill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.3rem 0.6rem;
+      background: rgba(252, 224, 189, 0.09);
+      border: 1px solid var(--border-strong);
+      color: var(--peach);
+    }
+
+    /* ================= SECTION 3: EDUCATION ================= */
+    .edu-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .edu-card {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .edu-year-badge {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--navy-deep);
+      background: var(--peach);
+      padding: 0.65rem 1rem;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-institution {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--peach-bright);
+      margin-bottom: 0.85rem;
+    }
+
+    /* ================= SECTION 4: SKILLS ================= */
+    .skills-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 860px) {
+      .skills-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .skill-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .skill-col-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .skill-item {
+      padding: 0.85rem 1rem;
+      background: var(--navy-card);
+      border: 1px solid var(--border-line);
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .skill-item-top strong {
+      font-size: 0.94rem;
+      color: var(--peach);
+    }
+
+    .skill-code {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--peach-dim);
+    }
+
+    .skill-item p {
+      font-size: 0.84rem;
+      color: var(--peach-muted);
+    }
+
+    /* ================= SECTION 5: EXPERIENCE ================= */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .exp-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .exp-card {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+    }
+
+    .exp-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--peach-muted);
+    }
+
+    .exp-meta .exp-year {
+      display: inline-block;
+      background: rgba(252, 224, 189, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--peach);
+      padding: 0.25rem 0.6rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .exp-role {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.12;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-org {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--peach-bright);
+      margin-bottom: 0.8rem;
+    }
+
+    .exp-bullets {
+      padding-left: 1.15rem;
+      color: var(--peach-muted);
+      font-size: 0.92rem;
+    }
+
+    .exp-bullets li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* ================= SECTION 6: ASSIGNMENTS ================= */
+    .assignment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 880px) {
+      .assignment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .assign-course {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--peach);
+      color: var(--navy-deep);
+      padding: 0.22rem 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .assign-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.12;
+      margin-bottom: 0.75rem;
+    }
+
+    .assign-field {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-line);
+    }
+
+    .assign-field-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--peach);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .assign-field p {
+      font-size: 0.88rem;
+      color: var(--peach-muted);
+    }
+
+    /* ================= SECTION 7: CERTIFICATES ================= */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    @media (max-width: 920px) {
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cert-year {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      background: var(--peach);
+      padding: 0.2rem 0.55rem;
+      display: inline-block;
+      margin-bottom: 0.85rem;
+    }
+
+    .cert-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-issuer {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--peach-muted);
+    }
+
+    /* ================= VISUAL ARCHIVE (6 REAL PHOTOS) ================= */
+    .archive-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--navy-surface);
+      border: 1px solid var(--border-strong);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    @media (max-width: 920px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .photo-card {
+      background: var(--navy-surface);
+      border: 1px solid var(--border-line);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--peach);
+    }
+
+    .photo-thumb {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #070821;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover .photo-thumb img {
+      transform: scale(1.04);
+    }
+
+    .photo-missing {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--peach-dim);
+      gap: 0.35rem;
+    }
+
+    .photo-caption {
+      padding: 0.9rem 1rem;
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .photo-caption strong {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--peach);
+    }
+
+    .photo-caption span {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--peach-dim);
+    }
+
+    /* ================= SECTION 8: CONTACT ================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .contact-value {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--peach-bright);
+      word-break: break-all;
+      margin-top: 0.25rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Footer & Responsibility Statement */
+    footer.site-footer {
+      padding: 3rem 0 4rem;
+      background: #080A29;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+
+    .responsibility-box {
+      max-width: 680px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--peach-muted);
+      line-height: 1.65;
+      border-left: 2px solid var(--peach);
+      padding-left: 1rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 8, 33, 0.94);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 860px;
+      width: 100%;
+      background: var(--navy-surface);
+      border: 1px solid var(--peach);
+      padding: 1.25rem;
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 68vh;
+      background: #070821;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0.85rem 0;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--peach);
+      color: var(--navy-deep);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.75rem 1.15rem;
+      z-index: 3000;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- STICKY NAVIGATION FOR ALL 8 MANDATORY SECTIONS -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#home" class="brand-badge">
+        <span class="brand-monogram">IB</span>
+        <span class="brand-meta">ILHAM BINTANG // FIBK UMP</span>
+      </a>
+
+      <nav class="desktop-links" aria-label="Primary Navigation">
+        <a href="#home">01. Home</a>
+        <a href="#about">02. About Me</a>
+        <a href="#education">03. Education</a>
+        <a href="#skills">04. Skills</a>
+        <a href="#experience">05. Experience</a>
+        <a href="#assignments">06. Assignments</a>
+        <a href="#certificates">07. Certificates</a>
+        <a href="#contact">08. Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">MENU // 08</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#home" onclick="closeMobileMenu()">01. Home</a>
+      <a href="#about" onclick="closeMobileMenu()">02. About Me</a>
+      <a href="#education" onclick="closeMobileMenu()">03. Education</a>
+      <a href="#skills" onclick="closeMobileMenu()">04. Skills</a>
+      <a href="#experience" onclick="closeMobileMenu()">05. Experience</a>
+      <a href="#assignments" onclick="closeMobileMenu()">06. Assignments</a>
+      <a href="#certificates" onclick="closeMobileMenu()">07. Certificates</a>
+      <a href="#contact" onclick="closeMobileMenu()">08. Contact</a>
+    </div>
+  </header>
+
+  <!-- Hidden File Inputs for Instant Local Photo Preview -->
+  <input type="file" id="profileFileInput" accept="image/*" style="display:none" />
+  <input type="file" id="galleryFileInput" accept="image/*" multiple style="display:none" />
+
+  <!-- ==================== 01. HOME ==================== -->
+  <section id="home" class="hero-section">
+    <div class="bg-marquee-wrap" aria-hidden="true">
+      <div class="bg-marquee-track" id="bgMarqueeTrack">
+        <span class="bg-marquee-text">ILHAM BINTANG • IB • VISUAL STORYTELLING • COLOR GRADING • ENGLISH LITERATURE •</span>
+        <span class="bg-marquee-text">ILHAM BINTANG • IB • VISUAL STORYTELLING • COLOR GRADING • ENGLISH LITERATURE •</span>
+      </div>
+    </div>
+
+    <div class="container hero-grid">
+      <!-- Left Hero Content -->
+      <div>
+        <div class="hero-kicker">
+          <span class="pulse-dot"></span>
+          <span>FIBK — UNIVERSITAS MUHAMMADIYAH PURWOKERTO</span>
+        </div>
+
+        <h1 class="hero-title">ILHAM<br>BINTANG</h1>
+
+        <p class="hero-tagline">
+          English Literature Undergraduate &bull; Photography, Videography &amp; Cinematic Color Grading
+        </p>
+
+        <p class="hero-intro">
+          Bridging literary narrative with visual precision. I craft mood-driven cinema, composed photography, and clear cross-cultural English communication—combining DaVinci Resolve post-production workflows with disciplined academic storytelling.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#assignments" class="btn-primary">EXPLORE ACADEMIC PORTFOLIO &rarr;</a>
+          <a href="#contact" class="btn-outline">CONNECT &amp; COLLABORATE</a>
+        </div>
+
+        <div class="hero-telemetry-strip">
+          <div class="tele-stat">
+            <span>BASE LOCATION</span>
+            <strong>PURWOKERTO, ID</strong>
+          </div>
+          <div class="tele-stat">
+            <span>PRIMARY SUITE</span>
+            <strong>DAVINCI RESOLVE</strong>
+          </div>
+          <div class="tele-stat">
+            <span>DISCIPLINE</span>
+            <strong>ENGLISH LIT // FIBK</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Hero Visual Stack: Portrait + Interactive Color Monitor -->
+      <div class="hero-visual-stack">
+        <!-- Professional Photograph Slot -->
+        <div class="portrait-card">
+          <div class="portrait-frame">
+            <img id="heroPortraitImg" src="profile.jpg" alt="Ilham Bintang Professional Portrait" onerror="handlePortraitError(this)" />
+            <div class="portrait-fallback" id="portraitFallback">
+              <span class="mono-big">IB</span>
+              <span>PROFILE.JPG</span>
+            </div>
+          </div>
+          <div class="portrait-info">
+            <span class="section-tag" style="margin-bottom:0.2rem;">STUDENT IDENTITY // 2026</span>
+            <h3>ILHAM BINTANG</h3>
+            <p>B.A. Candidate in English Literature &bull; Freelance Visual Media Creator</p>
+            <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('profileFileInput').click()">
+              LOAD PROFILE PHOTO (.JPG)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Tilt Interactive Color Grading Monitor -->
+        <div class="monitor-card" id="tiltMonitor">
+          <div class="monitor-topbar">
+            <span>DAVINCI COLOR MONITOR // IB-01</span>
+            <span id="monitorFileLabel">1000076773.jpg</span>
+          </div>
+
+          <div class="monitor-screen">
+            <img id="monitorImg" src="1000076773.jpg" alt="Color Grading Preview" onerror="handleMonitorImgError(this)" />
+            <div class="monitor-missing-msg" id="monitorMissing">
+              <strong>WAITING FOR LOCAL FILE: <span id="missingNameSpan">1000076773.jpg</span></strong>
+              <span>Place your 6 .jpg files alongside index.html or click below to preview from your device.</span>
+            </div>
+            <div class="monitor-hud">
+              <div class="hud-row">
+                <span>REC.709 // 24FPS</span>
+                <span id="activeLutBadge">LUT: FINAL GRADE</span>
+              </div>
+              <div class="hud-row">
+                <span>IB VISUAL ARCHIVE</span>
+                <span>MOVE CURSOR TO TILT</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="monitor-controls">
+            <div class="frame-group" id="frameSelector">
+              <button type="button" class="chip-btn active" data-index="0">01</button>
+              <button type="button" class="chip-btn" data-index="1">02</button>
+              <button type="button" class="chip-btn" data-index="2">03</button>
+              <button type="button" class="chip-btn" data-index="3">04</button>
+              <button type="button" class="chip-btn" data-index="4">05</button>
+              <button type="button" class="chip-btn" data-index="5">06</button>
+            </div>
+
+            <div class="lut-group" id="lutSelector">
+              <button type="button" class="chip-btn active" data-lut="final">FINAL</button>
+              <button type="button" class="chip-btn" data-lut="raw">RAW LOG</button>
+              <button type="button" class="chip-btn" data-lut="peach">PEACH</button>
+              <button type="button" class="chip-btn" data-lut="navy">NOIR</button>
+            </div>
+
+            <button type="button" class="btn-primary btn-sm" onclick="document.getElementById('galleryFileInput').click()">
+              LOAD MY PHOTOS (.JPG)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Kinetic Ticker -->
+    <div class="hero-ticker" id="heroTicker" title="Hold or scroll to accelerate telemetry ticker">
+      <div class="ticker-track" id="tickerTrack">
+        <span class="ticker-item">IB // ILHAM BINTANG &bull; ENGLISH LITERATURE UMP &bull; DAVINCI RESOLVE COLOR GRADING &bull; VISUAL STORYTELLING &bull; PHOTOGRAPHY &amp; VIDEOGRAPHY &bull;</span>
+        <span class="ticker-item">IB // ILHAM BINTANG &bull; ENGLISH LITERATURE UMP &bull; DAVINCI RESOLVE COLOR GRADING &bull; VISUAL STORYTELLING &bull; PHOTOGRAPHY &amp; VIDEOGRAPHY &bull;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. ABOUT ME ==================== -->
+  <section id="about" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">SECTION 02 // PERSONAL BRANDING IDENTITY</span>
+          <h2 class="section-title">ABOUT ME</h2>
+        </div>
+        <p class="section-subtitle">
+          Identity, values, career aspirations, and creative philosophy as an English Literature scholar and visual creator.
+        </p>
+      </div>
+
+      <div class="branding-quote-box">
+        <span class="q-label">PERSONAL BRANDING STATEMENT</span>
+        <blockquote>
+          &ldquo;Where literary narrative meets cinematic framing&mdash;crafting stories that speak across cultures through disciplined writing, intentional light, and emotional color.&rdquo;
+        </blockquote>
+      </div>
+
+      <div class="about-grid">
+        <div class="t-card">
+          <span class="meta-card-label">01 // PERSONAL PROFILE</span>
+          <h3 class="meta-card-title">LITERARY MIND, CINEMATIC EYE</h3>
+          <p class="meta-card-text" style="margin-bottom: 1rem;">
+            I am a detail-oriented undergraduate student majoring in <strong>English Literature (Sastra Inggris)</strong> at the <strong>Faculty of Cultural Sciences and Communication (FIBK), Universitas Muhammadiyah Purwokerto</strong>. Alongside my academic training in critical reading, narrative structure, and cross-cultural English communication, I work actively in digital photography, videography, and post-production color grading.
+          </p>
+          <p class="meta-card-text">
+            My workflow unites analytical language precision with visual storytelling—managing raw MOV/RAW footage in DaVinci Resolve, shaping atmospheric lighting, and writing structured scripts that connect ideas with diverse audiences.
+          </p>
+
+          <div style="margin-top: 1.35rem;">
+            <span class="meta-card-label">CORE INTERESTS</span>
+            <div class="pill-list">
+              <span class="pill-tag">Cinematic Color Grading</span>
+              <span class="pill-tag">Digital Photography</span>
+              <span class="pill-tag">Narrative Scriptwriting</span>
+              <span class="pill-tag">Cross-Cultural Communication</span>
+              <span class="pill-tag">Digital Media &amp; Culture</span>
+              <span class="pill-tag">Ethical AI Workflows</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-subgrid">
+          <div class="t-card">
+            <span class="meta-card-label">02 // CAREER ASPIRATIONS</span>
+            <h3 class="meta-card-title">CREATIVE &amp; GLOBAL MEDIA</h3>
+            <p class="meta-card-text">
+              To build a versatile career as a visual storyteller, colorist, and bilingual content strategist—collaborating with international creative studios, documentary productions, and global freelance clients.
+            </p>
+          </div>
+
+          <div class="t-card">
+            <span class="meta-card-label">03 // PERSONAL VALUES</span>
+            <h3 class="meta-card-title">ETHICS &amp; PRECISION</h3>
+            <p class="meta-card-text">
+              Grounded in authenticity, intellectual honesty, copyright respect, and responsible use of digital technologies and AI—ensuring every published frame and word is accurate and intentional.
+            </p>
+          </div>
+
+          <div class="t-card" style="grid-column: 1 / -1;">
+            <span class="meta-card-label">04 // PROFESSIONAL GOALS</span>
+            <h3 class="meta-card-title">SHORT &amp; LONG-TERM MILESTONES</h3>
+            <p class="meta-card-text">
+              Delivering high-standard freelance post-production and photography commissions on Upwork, contributing creative media to academic and community initiatives, and mastering end-to-end narrative filmmaking throughout my undergraduate studies at FIBK UMP.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. EDUCATION ==================== -->
+  <section id="education" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">SECTION 03 // ACADEMIC BACKGROUND</span>
+          <h2 class="section-title">EDUCATION</h2>
+        </div>
+        <p class="section-subtitle">
+          Formal university studies in English language, literature, digital literacies, and cultural communication.
+        </p>
+      </div>
+
+      <div class="t-card edu-card">
+        <div>
+          <span class="edu-year-badge">2026 &ndash; PRESENT</span>
+          <p style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--peach-dim);">
+            EXPECTED GRADUATION: 2030<br>STATUS: ACTIVE UNDERGRADUATE
+          </p>
+        </div>
+
+        <div>
+          <h3 class="edu-degree">Bachelor of Arts (S.S.) in English Literature (Sastra Inggris)</h3>
+          <p class="edu-institution">
+            Faculty of Cultural Sciences and Communication (FIBK) &mdash; Universitas Muhammadiyah Purwokerto, Central Java
+          </p>
+          <p class="meta-card-text" style="margin-bottom: 1rem;">
+            Developing strong foundations in English academic writing, literary and cultural analysis, cross-cultural communication, and contemporary digital media literacies.
+          </p>
+          <span class="meta-card-label">RELEVANT COURSEWORK &amp; ACADEMIC FOCUS</span>
+          <div class="pill-list">
+            <span class="pill-tag">Digital Literacies</span>
+            <span class="pill-tag">Academic &amp; Creative English Writing</span>
+            <span class="pill-tag">Cross-Cultural Communication</span>
+            <span class="pill-tag">Digital Media &amp; Culture</span>
+            <span class="pill-tag">Pendidikan Pancasila &amp; Digital Ethics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. SKILLS ==================== -->
+  <section id="skills" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">SECTION 04 // TECHNICAL &amp; INTERPERSONAL COMPETENCIES</span>
+          <h2 class="section-title">SKILLS</h2>
+        </div>
+        <p class="section-subtitle">
+          Balanced proficiency across technical media production, academic English, and collaborative soft skills.
+        </p>
+      </div>
+
+      <div class="skills-split">
+        <!-- HARD SKILLS -->
+        <div class="t-card">
+          <div class="skill-col-header">
+            <h3>HARD SKILLS</h3>
+            <span class="skill-code">TECHNICAL // 08</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Videography &amp; Post-Production Editing</strong>
+              <span class="skill-code">HS-01</span>
+            </div>
+            <p>DaVinci Resolve editing timelines, shot framing, multi-track audio syncing, and pacing.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Cinematic Color Grading &amp; Correction</strong>
+              <span class="skill-code">HS-02</span>
+            </div>
+            <p>Node-based color balancing, exposure recovery, and mood-driven LUT grading for RAW and MOV footage.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Digital Photography</strong>
+              <span class="skill-code">HS-03</span>
+            </div>
+            <p>Architectural, landscape, street, and documentary composition utilizing natural and artificial lighting.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Academic Writing &amp; English Communication</strong>
+              <span class="skill-code">HS-04</span>
+            </div>
+            <p>Structured English essays, analytical reports, translation, and fluent verbal/written client correspondence.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Content Writing &amp; Narrative Scriptwriting</strong>
+              <span class="skill-code">HS-05</span>
+            </div>
+            <p>Educational video scripts, shot lists, and clear narrative structuring for digital audiences.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>AI Prompt Engineering &amp; Digital Literacy</strong>
+              <span class="skill-code">HS-06</span>
+            </div>
+            <p>Ethical AI-assisted web development, critical source verification, and responsible digital content creation.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Website Development &amp; Office Productivity</strong>
+              <span class="skill-code">HS-07</span>
+            </div>
+            <p>Responsive HTML/CSS/JavaScript portfolio deployment, GitHub Pages hosting, and Microsoft Office documentation.</p>
+          </div>
+
+          <div class="skill-item" style="margin-bottom:0;">
+            <div class="skill-item-top">
+              <strong>Brand Identity &amp; Digital Media Analysis</strong>
+              <span class="skill-code">HS-08</span>
+            </div>
+            <p>Promotional graphic layout (Canva) and social media trend listening (Talkwalker).</p>
+          </div>
+        </div>
+
+        <!-- SOFT SKILLS -->
+        <div class="t-card">
+          <div class="skill-col-header">
+            <h3>SOFT SKILLS</h3>
+            <span class="skill-code">INTERPERSONAL // 08</span>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Cross-Cultural &amp; Client Communication</strong>
+              <span class="skill-code">SS-01</span>
+            </div>
+            <p>Articulating creative briefs, revisions, and feedback clearly in both English and Bahasa Indonesia.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Creativity &amp; Visual Storytelling</strong>
+              <span class="skill-code">SS-02</span>
+            </div>
+            <p>Translating abstract themes and emotions into compelling visual sequences and written narratives.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Critical Thinking &amp; Media Evaluation</strong>
+              <span class="skill-code">SS-03</span>
+            </div>
+            <p>Analyzing cultural discourse, evaluating digital information accuracy, and maintaining ethical integrity.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Problem Solving</strong>
+              <span class="skill-code">SS-04</span>
+            </div>
+            <p>Troubleshooting lighting constraints, footage color mismatches, and web deployment challenges independently.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Time Management &amp; Delivery Discipline</strong>
+              <span class="skill-code">SS-05</span>
+            </div>
+            <p>Balancing university coursework deadlines at FIBK UMP alongside freelance editing milestones.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Adaptability &amp; Self-Directed Learning</strong>
+              <span class="skill-code">SS-06</span>
+            </div>
+            <p>Rapidly mastering new post-production tools, social listening platforms, and AI web workflows.</p>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-item-top">
+              <strong>Teamwork &amp; Collaborative Production</strong>
+              <span class="skill-code">SS-07</span>
+            </div>
+            <p>Coordinating effectively with classmates, interviewees, and creative collaborators during production.</p>
+          </div>
+
+          <div class="skill-item" style="margin-bottom:0;">
+            <div class="skill-item-top">
+              <strong>Leadership &amp; Creative Ownership</strong>
+              <span class="skill-code">SS-08</span>
+            </div>
+            <p>Taking full accountability from initial concept and scriptwriting through final export and publication.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. EXPERIENCE ==================== -->
+  <section id="experience" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">SECTION 05 // CREATIVE &amp; FREELANCE TRACK RECORD</span>
+          <h2 class="section-title">EXPERIENCE</h2>
+        </div>
+        <p class="section-subtitle">
+          Freelance commissions, independent media production, and brand design projects.
+        </p>
+      </div>
+
+      <div class="exp-list">
+        <!-- Experience 1 -->
+        <div class="t-card exp-card">
+          <div class="exp-meta">
+            <span class="exp-year">2026 &ndash; PRESENT</span>
+            <div>FREELANCE // REMOTE &amp; ON-SITE</div>
+            <div>PURWOKERTO, ID</div>
+          </div>
+          <div>
+            <h3 class="exp-role">Freelance Videographer, Photographer &amp; Video Editor</h3>
+            <p class="exp-org">Independent / Upwork</p>
+            <ul class="exp-bullets">
+              <li>Edit and color grade interview-style and narrative video projects in DaVinci Resolve, managing raw MOV footage, multi-source audio syncing, and mood-driven color correction.</li>
+              <li>Capture composed still photography and dynamic video sequences, applying natural and artificial lighting techniques to strengthen visual storytelling.</li>
+              <li>Communicate project briefs, creative revisions, and delivery timelines clearly in English and Bahasa Indonesia.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Experience 2 -->
+        <div class="t-card exp-card">
+          <div class="exp-meta">
+            <span class="exp-year">AUGUST 2026</span>
+            <div>INDEPENDENT PRODUCTION</div>
+            <div>EDUCATIONAL MEDIA</div>
+          </div>
+          <div>
+            <h3 class="exp-role">Educational Short-Video Producer &amp; Scriptwriter</h3>
+            <p class="exp-org">Independent Media Project &mdash; Youth &amp; Food Security</p>
+            <ul class="exp-bullets">
+              <li>Wrote the complete narrative script, planned shot lists, and directed post-production for a short-form educational video highlighting youth contributions to Indonesian food security and breadfruit (<em>sukun</em>) cultivation.</li>
+              <li>Combined documentary visual framing with accessible educational storytelling to engage young viewers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Experience 3 -->
+        <div class="t-card exp-card">
+          <div class="exp-meta">
+            <span class="exp-year">MAY &ndash; JUNE 2026</span>
+            <div>BRAND IDENTITY</div>
+            <div>GRAPHIC DESIGN</div>
+          </div>
+          <div>
+            <h3 class="exp-role">Freelance Brand Identity &amp; Logo Designer</h3>
+            <p class="exp-org">Independent Creative Commissions (Warung Kriuk &amp; GLHF)</p>
+            <ul class="exp-bullets">
+              <li>Designed custom brand logos, taglines, and promotional visual layouts tailored to client identity and target audience positioning.</li>
+              <li>Delivered clean, print- and digital-ready brand assets with consistent color hierarchy and typography.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 06. ASSIGNMENTS (ACADEMIC PORTFOLIO) ==================== -->
+  <section id="assignments" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">SECTION 06 // ACADEMIC PORTFOLIO &amp; COURSEWORK</span>
+          <h2 class="section-title">ASSIGNMENTS</h2>
+        </div>
+        <p class="section-subtitle">
+          Selected university coursework from Digital Literacies and English Literature studies with learning reflections.
+        </p>
+      </div>
+
+      <div class="assignment-grid">
+        <!-- Assignment 1 -->
+        <article class="t-card">
+          <span class="assign-course">DIGITAL LITERACIES &bull; FINAL PROJECT (2026/2027)</span>
+          <h3 class="assign-title">Professional Digital Portfolio Website</h3>
+
+          <div class="assign-field">
+            <span class="assign-field-label">BRIEF DESCRIPTION</span>
+            <p>
+              Designed, developed, and published an interactive English-language personal branding website representing my academic and creative identity as an English Literature student at FIBK, Universitas Muhammadiyah Purwokerto.
+            </p>
+          </div>
+
+          <div class="assign-field">
+            <span class="assign-field-label">SKILLS DEMONSTRATED</span>
+            <p>
+              Digital Literacy, AI Prompt Engineering, Responsive Web Development (HTML/CSS/JS), Personal Branding, and Professional English Writing.
+            </p>
+          </div>
+
+          <div class="assign-field">
+            <span class="assign-field-label">REFLECTION ON LEARNING OUTCOMES</span>
+            <p>
+              This project taught me how to utilize AI website development tools ethically as a productive assistant while maintaining full human authorship over layout decisions, content accuracy, copyright compliance, and visual presentation.
+            </p>
+          </div>
+        </article>
+
+        <!-- Assignment 2 -->
+        <article class="t-card">
+          <span class="assign-course">DIGITAL LITERACIES &bull; MIDTERM MODULE (2026)</span>
+          <h3 class="assign-title">Responsible AI for Academic Life</h3>
+
+          <div class="assign-field">
+            <span class="assign-field-label">BRIEF DESCRIPTION</span>
+            <p>
+              Created a structured academic literacy module exploring ethical guidelines, critical fact-checking, academic honesty, and constructive workflows when integrating Artificial Intelligence into university study.
+            </p>
+          </div>
+
+          <div class="assign-field">
+            <span class="assign-field-label">SKILLS DEMONSTRATED</span>
+            <p>
+              Ethical AI Literacy, Critical Thinking, Academic Research, Information Structuring, and Clear Written Expression.
+            </p>
+          </div>
+
+          <div class="assign-field">
+            <span class="assign-field-label">REFLECTION ON LEARNING OUTCOMES</span>
+            <p>
+              I gained a deeper appreciation for academic integrity in the digital era—understanding that AI should support brainstorming and structuring, never replace independent critical analysis or original student voice.
+            </p>
+          </div>
+        </article>
+
+        <!-- Assignment 3 -->
+        <article class="t-card">
+          <span class="assign-course">DIGITAL MEDIA &amp; CULTURE &bull; RESEARCH PROJECT (2026)</span>
+          <h3 class="assign-title">Online Cultural Trends &amp; Social Listening Infographic</h3>
+
+          <div class="assign-field">
+            <span class="assign-field-label">BRIEF DESCRIPTION</span>
+            <p>
+              Investigated a contemporary online cultural phenomenon using Talkwalker social media monitoring tools, examining its cultural roots and social impacts before synthesizing the data into an educational visual infographic.
+            </p>
+          </div>
+
+          <div class="assign-field">
+            <span class="assign-field-label">SKILLS DEMONSTRATED</span>
+            <p>
+              Digital Media Analysis, Social Listening (Talkwalker), Data Synthesis, Visual Information Design, and Cultural Interpretation.
+            </p>
+          </div>
+
+          <div class="assign-field">
+            <span class="assign-field-label">REFLECTION ON LEARNING OUTCOMES</span>
+            <p>
+              Through this assignment, I learned how to bridge quantitative social media analytics with qualitative cultural studies, transforming raw online discourse into a clear, visually engaging narrative.
+            </p>
+          </div>
+        </article>
+
+        <!-- Assignment 4 -->
+        <article class="t-card">
+          <span class="assign-course">PENDIDIKAN PANCASILA &bull; DIGITAL CAMPAIGN (2026)</span>
+          <h3 class="assign-title">Anti-Bullying Digital Advocacy &amp; Visual Poster Analysis</h3>
+
+          <div class="assign-field">
+            <span class="assign-field-label">BRIEF DESCRIPTION</span>
+            <p>
+              Developed a digital awareness campaign analyzing a real school bullying case in Pemalang, evaluating how visual poster framing and ethical digital communication can foster empathy and safer youth environments.
+            </p>
+          </div>
+
+          <div class="assign-field">
+            <span class="assign-field-label">SKILLS DEMONSTRATED</span>
+            <p>
+              Civic Digital Citizenship, Visual Campaign Framing, Ethical Media Critique, and Persuasive Writing.
+            </p>
+          </div>
+
+          <div class="assign-field">
+            <span class="assign-field-label">REFLECTION ON LEARNING OUTCOMES</span>
+            <p>
+              This coursework reinforced my responsibility as a digital communicator to use visual storytelling and social platforms constructively in support of human dignity and ethical social values.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 07. CERTIFICATES ==================== -->
+  <section id="certificates" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">SECTION 07 // CREDENTIALS &amp; RECOGNITION</span>
+          <h2 class="section-title">CERTIFICATES</h2>
+        </div>
+        <p class="section-subtitle">
+          Academic orientation credentials, digital platform verifications, and completed training modules.
+        </p>
+      </div>
+
+      <div class="cert-grid">
+        <div class="t-card">
+          <span class="cert-year">2026</span>
+          <h3 class="cert-title">PKKMB AKSARUPA 2026 &mdash; Faculty Orientation &amp; Academic Readiness</h3>
+          <p class="cert-issuer">Faculty of Cultural Sciences and Communication (FIBK), Universitas Muhammadiyah Purwokerto</p>
+        </div>
+
+        <div class="t-card">
+          <span class="cert-year">2026</span>
+          <h3 class="cert-title">Verified Independent Freelancer Credential (Video &amp; Photo Post-Production)</h3>
+          <p class="cert-issuer">Upwork Global Inc. &mdash; International Freelance Marketplace</p>
+        </div>
+
+        <div class="t-card">
+          <span class="cert-year">2026</span>
+          <h3 class="cert-title">Responsible AI &amp; Digital Literacies Competency Module</h3>
+          <p class="cert-issuer">English Literature Program, Universitas Muhammadiyah Purwokerto</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISUAL ARCHIVE (6 PHOTOGRAPHY WORKS) ==================== -->
+  <section id="archive" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">SELECTED FRAMES // PHOTOGRAPHY &amp; COLOR GRADING</span>
+          <h2 class="section-title">VISUAL ARCHIVE</h2>
+        </div>
+        <p class="section-subtitle">
+          Click any frame to inspect lighting, composition, and color grading notes in full screen.
+        </p>
+      </div>
+
+      <div class="archive-toolbar">
+        <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--peach-muted);">
+          LOCAL ARCHIVE STATUS: <strong style="color: var(--peach);">6 ORIGINAL FRAMES (.JPG)</strong> &mdash; Click any card to inspect
+        </div>
+        <button type="button" class="btn-primary btn-sm" onclick="document.getElementById('galleryFileInput').click()">
+          LOAD ALL 6 PHOTOS FROM DEVICE (.JPG)
+        </button>
+      </div>
+
+      <div class="photo-grid" id="photoGrid">
+        <!-- Photo 1 -->
+        <div class="photo-card" onclick="openLightbox(0)">
+          <div class="photo-thumb">
+            <img id="archImg0" src="1000076773.jpg" alt="Golden Hour Signal Tower" onerror="handleArchImgError(this, 0)" />
+            <div class="photo-missing" id="archMiss0">
+              <strong>1000076773.jpg</strong>
+              <span>File not found in folder</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <strong>01 // GOLDEN SIGNAL</strong>
+            <span>1000076773.jpg</span>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="photo-card" onclick="openLightbox(1)">
+          <div class="photo-thumb">
+            <img id="archImg1" src="1000056970.jpg" alt="Stone Heritage Stairway" onerror="handleArchImgError(this, 1)" />
+            <div class="photo-missing" id="archMiss1">
+              <strong>1000056970.jpg</strong>
+              <span>File not found in folder</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <strong>02 // MONOLITH ASCENT</strong>
+            <span>1000056970.jpg</span>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="photo-card" onclick="openLightbox(2)">
+          <div class="photo-thumb">
+            <img id="archImg2" src="1000033249.jpg" alt="Limestone Ridge & Teal Sky" onerror="handleArchImgError(this, 2)" />
+            <div class="photo-missing" id="archMiss2">
+              <strong>1000033249.jpg</strong>
+              <span>File not found in folder</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <strong>03 // TEAL RIDGE</strong>
+            <span>1000033249.jpg</span>
+          </div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="photo-card" onclick="openLightbox(3)">
+          <div class="photo-thumb">
+            <img id="archImg3" src="1000033247.jpg" alt="Highland Peaks & Foreground Flora" onerror="handleArchImgError(this, 3)" />
+            <div class="photo-missing" id="archMiss3">
+              <strong>1000033247.jpg</strong>
+              <span>File not found in folder</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <strong>04 // HIGHLAND DEPTH</strong>
+            <span>1000033247.jpg</span>
+          </div>
+        </div>
+
+        <!-- Photo 5 -->
+        <div class="photo-card" onclick="openLightbox(4)">
+          <div class="photo-thumb">
+            <img id="archImg4" src="1000004291.jpg" alt="Everyday Cinema Convenience Store" onerror="handleArchImgError(this, 4)" />
+            <div class="photo-missing" id="archMiss4">
+              <strong>1000004291.jpg</strong>
+              <span>File not found in folder</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <strong>05 // FLUORESCENT NOCTURNE</strong>
+            <span>1000004291.jpg</span>
+          </div>
+        </div>
+
+        <!-- Photo 6 -->
+        <div class="photo-card" onclick="openLightbox(5)">
+          <div class="photo-thumb">
+            <img id="archImg5" src="1000006279.jpg" alt="Twilight Violet Horizon" onerror="handleArchImgError(this, 5)" />
+            <div class="photo-missing" id="archMiss5">
+              <strong>1000006279.jpg</strong>
+              <span>File not found in folder</span>
+            </div>
+          </div>
+          <div class="photo-caption">
+            <strong>06 // DUSK HORIZON</strong>
+            <span>1000006279.jpg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 08. CONTACT ==================== -->
+  <section id="contact" class="section-block">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">SECTION 08 // DIRECT CHANNELS &amp; SOCIAL PROFILES</span>
+          <h2 class="section-title">CONTACT</h2>
+        </div>
+        <p class="section-subtitle">
+          Available for freelance video editing, color grading, photography commissions, and academic collaborations.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- WhatsApp -->
+        <div class="t-card contact-card">
+          <div>
+            <span class="meta-card-label">01 // WHATSAPP DIRECT</span>
+            <div class="contact-value">+62 815-6767-1535</div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://wa.me/6281567671535" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">CHAT ON WHATSAPP</a>
+            <button type="button" class="btn-outline btn-sm" onclick="copyText('+62 815-6767-1535', 'WhatsApp number copied')">COPY</button>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="t-card contact-card">
+          <div>
+            <span class="meta-card-label">02 // EMAIL ADDRESS</span>
+            <div class="contact-value">ilhambintang376@gmail.com</div>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:ilhambintang376@gmail.com" class="btn-primary btn-sm">SEND EMAIL</a>
+            <button type="button" class="btn-outline btn-sm" onclick="copyText('ilhambintang376@gmail.com', 'Email address copied')">COPY</button>
+          </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="t-card contact-card">
+          <div>
+            <span class="meta-card-label">03 // LINKEDIN PROFILE</span>
+            <div class="contact-value">linkedin.com/in/ilhambintang</div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">OPEN LINKEDIN</a>
+            <button type="button" class="btn-outline btn-sm" onclick="copyText('https://www.linkedin.com/in/ilhambintang', 'LinkedIn URL copied')">COPY</button>
+          </div>
+        </div>
+
+        <!-- Instagram -->
+        <div class="t-card contact-card">
+          <div>
+            <span class="meta-card-label">04 // INSTAGRAM VISUAL FEED</span>
+            <div class="contact-value">@ilhambintang</div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">OPEN INSTAGRAM</a>
+            <button type="button" class="btn-outline btn-sm" onclick="copyText('@ilhambintang', 'Instagram handle copied')">COPY</button>
+          </div>
+        </div>
+
+        <!-- Upwork -->
+        <div class="t-card contact-card">
+          <div>
+            <span class="meta-card-label">05 // FREELANCE MARKETPLACE</span>
+            <div class="contact-value">Upwork Verified Creator &mdash; Ilham Bintang</div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://www.upwork.com" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">VIEW UPWORK</a>
+          </div>
+        </div>
+
+        <!-- Base Location -->
+        <div class="t-card contact-card">
+          <div>
+            <span class="meta-card-label">06 // ACADEMIC &amp; STUDIO BASE</span>
+            <div class="contact-value">Purwokerto, Central Java, Indonesia</div>
+          </div>
+          <div class="contact-actions">
+            <span class="pill-tag">FIBK &mdash; UMP CAMPUS 1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER WITH RESPONSIBILITY STATEMENT -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand-badge" style="margin-bottom: 0.75rem;">
+          <span class="brand-monogram">IB</span>
+          <span class="brand-meta">ILHAM BINTANG // 2026&ndash;2027</span>
+        </div>
+        <p style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--peach-dim);">
+          &copy; 2026 Ilham Bintang. English Literature Program, FIBK &mdash; Universitas Muhammadiyah Purwokerto.
+        </p>
+      </div>
+
+      <div class="responsibility-box">
+        <strong>RESPONSIBILITY &amp; ETHICAL AI STATEMENT:</strong> All text, photography, project documentation, and academic reflections published on this portfolio are verified and authored by Ilham Bintang. Artificial Intelligence tools were utilized responsibly as an assistant for web layout structuring, while all editorial decisions, personal data, and creative works remain the sole responsibility of the author.
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+        <div>
+          <span class="section-tag" id="lbCode" style="margin-bottom:0;">FRAME 01</span>
+          <h3 id="lbTitle" style="font-family:var(--font-display); font-size:1.5rem; text-transform:uppercase;">GOLDEN SIGNAL</h3>
+        </div>
+        <button type="button" class="btn-outline btn-sm" onclick="closeLightbox()">CLOSE [ESC]</button>
+      </div>
+
+      <div class="lightbox-img-wrap">
+        <img id="lbImage" src="" alt="Full resolution preview" />
+      </div>
+
+      <p id="lbNotes" style="font-size:0.88rem; color:var(--peach-muted);"></p>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastBox">COPIED TO CLIPBOARD</div>
+
+  <script>
+    // Photo Archive Data
+    const archiveItems = [
+      {
+        file: '1000076773.jpg',
+        title: '01 // GOLDEN SIGNAL',
+        notes: 'Telecommunication tower silhouetted against warm golden-hour clouds and diagonal utility lines. Graded with warm highlight roll-off and deep slate shadows.'
+      },
+      {
+        file: '1000056970.jpg',
+        title: '02 // MONOLITH ASCENT',
+        notes: 'Low-angle architectural framing of heritage stone stairs leading toward an open sky portal. Emphasizes symmetrical geometry, texture, and subtle film grain.'
+      },
+      {
+        file: '1000033249.jpg',
+        title: '03 // TEAL RIDGE',
+        notes: 'Rugged limestone cliff face set against a vivid teal-cyan sky. Color-graded for crisp tonal separation between warm rock highlights and cool atmospheric blues.'
+      },
+      {
+        file: '1000033247.jpg',
+        title: '04 // HIGHLAND DEPTH',
+        notes: 'Layered mountain landscape framed through soft-focus foreground foliage and crimson blossoms to create natural depth of field.'
+      },
+      {
+        file: '1000004291.jpg',
+        title: '05 // FLUORESCENT NOCTURNE',
+        notes: 'Candid everyday cinema inside a convenience store bathed in overhead fluorescent tubes and warm afternoon window light.'
+      },
+      {
+        file: '1000006279.jpg',
+        title: '06 // DUSK HORIZON',
+        notes: 'Twilight roadside silhouette capturing the transition from magenta-violet dusk clouds into deep midnight blue.'
+      }
+    ];
+
+    const lutFilters = {
+      final: 'contrast(1.06) saturate(1.08)',
+      raw: 'contrast(0.84) saturate(0.68) brightness(1.05)',
+      peach: 'sepia(0.22) contrast(1.05) saturate(1.15) brightness(1.02)',
+      navy: 'grayscale(0.65) contrast(1.25) brightness(0.94)'
+    };
+
+    let currentFrameIndex = 0;
+    let currentLut = 'final';
+    const customBlobUrls = {};
+
+    // Scroll Progress & Active Nav Highlight
+    const scrollProgress = document.getElementById('scrollProgress');
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav.desktop-links a');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = pct + '%';
+
+      let currentId = 'home';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 160) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    }, { passive: true });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileDrawer.classList.toggle('open');
+    });
+    function closeMobileMenu() {
+      mobileDrawer.classList.remove('open');
+    }
+
+    // Dual Kinetic Marquee Animation
+    const bgMarqueeTrack = document.getElementById('bgMarqueeTrack');
+    const tickerTrack = document.getElementById('tickerTrack');
+    const heroTicker = document.getElementById('heroTicker');
+
+    let bgPos = 0;
+    let tickerPos = 0;
+    let boostSpeed = 0;
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+      const delta = Math.abs(window.scrollY - lastScrollY);
+      boostSpeed = Math.min(8, boostSpeed + delta * 0.04);
+      lastScrollY = window.scrollY;
+    }, { passive: true });
+
+    heroTicker.addEventListener('mousedown', () => { boostSpeed = 5; });
+    heroTicker.addEventListener('touchstart', () => { boostSpeed = 5; }, { passive: true });
+
+    function animateMarquees() {
+      const speed = 0.55 + boostSpeed;
+      boostSpeed *= 0.94;
+
+      const bgHalf = bgMarqueeTrack.scrollWidth / 2;
+      if (bgHalf > 0) {
+        bgPos -= speed * 0.7;
+        if (Math.abs(bgPos) >= bgHalf) bgPos = 0;
+        bgMarqueeTrack.style.transform = `translate3d(${bgPos}px, 0, 0)`;
+      }
+
+      const tickHalf = tickerTrack.scrollWidth / 2;
+      if (tickHalf > 0) {
+        tickerPos -= speed * 1.15;
+        if (Math.abs(tickerPos) >= tickHalf) tickerPos = 0;
+        tickerTrack.style.transform = `translate3d(${tickerPos}px, 0, 0)`;
+      }
+
+      requestAnimationFrame(animateMarquees);
+    }
+    requestAnimationFrame(animateMarquees);
+
+    // 3D Tilt Monitor Interaction
+    const tiltMonitor = document.getElementById('tiltMonitor');
+    tiltMonitor.addEventListener('mousemove', (e) => {
+      const rect = tiltMonitor.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltMonitor.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    });
+    tiltMonitor.addEventListener('mouseleave', () => {
+      tiltMonitor.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+    });
+
+    // Image Fallback & Extension Case Check (.jpg -> .JPG)
+    function handlePortraitError(img) {
+      if (!img.dataset.triedUpper && img.src.endsWith('profile.jpg')) {
+        img.dataset.triedUpper = '1';
+        img.src = 'profile.JPG';
+        return;
+      }
+      img.style.display = 'none';
+      document.getElementById('portraitFallback').style.display = 'flex';
+    }
+
+    function handleMonitorImgError(img) {
+      const expected = archiveItems[currentFrameIndex].file;
+      if (!img.dataset.triedUpper && expected.endsWith('.jpg')) {
+        img.dataset.triedUpper = '1';
+        img.src = expected.replace('.jpg', '.JPG');
+        return;
+      }
+      img.style.display = 'none';
+      document.getElementById('missingNameSpan').textContent = expected;
+      document.getElementById('monitorMissing').style.display = 'flex';
+    }
+
+    function handleArchImgError(img, idx) {
+      const expected = archiveItems[idx].file;
+      if (!img.dataset.triedUpper && expected.endsWith('.jpg')) {
+        img.dataset.triedUpper = '1';
+        img.src = expected.replace('.jpg', '.JPG');
+        return;
+      }
+      img.style.display = 'none';
+      document.getElementById('archMiss' + idx).style.display = 'flex';
+    }
+
+    // Monitor Frame & LUT Switchers
+    function updateMonitor() {
+      const item = archiveItems[currentFrameIndex];
+      const monitorImg = document.getElementById('monitorImg');
+      const monitorMissing = document.getElementById('monitorMissing');
+
+      document.getElementById('monitorFileLabel').textContent = item.file;
+      document.getElementById('activeLutBadge').textContent = 'LUT: ' + currentLut.toUpperCase();
+
+      monitorImg.dataset.triedUpper = '';
+      monitorImg.style.display = 'block';
+      monitorMissing.style.display = 'none';
+      monitorImg.src = customBlobUrls[currentFrameIndex] || item.file;
+      monitorImg.style.filter = lutFilters[currentLut] || 'none';
+
+      document.querySelectorAll('#frameSelector .chip-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === currentFrameIndex);
+      });
+      document.querySelectorAll('#lutSelector .chip-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lut === currentLut);
+      });
+    }
+
+    document.getElementById('frameSelector').addEventListener('click', (e) => {
+      if (e.target.matches('[data-index]')) {
+        currentFrameIndex = Number(e.target.dataset.index);
+        updateMonitor();
+      }
+    });
+
+    document.getElementById('lutSelector').addEventListener('click', (e) => {
+      if (e.target.matches('[data-lut]')) {
+        currentLut = e.target.dataset.lut;
+        updateMonitor();
+      }
+    });
+
+    // Local File Loaders for Instant Preview
+    document.getElementById('profileFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const portraitImg = document.getElementById('heroPortraitImg');
+      portraitImg.style.display = 'block';
+      portraitImg.src = url;
+      document.getElementById('portraitFallback').style.display = 'none';
+      showToast('PROFILE PHOTO LOADED');
+    });
+
+    document.getElementById('galleryFileInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+
+      files.forEach((file, i) => {
+        let matchedIndex = archiveItems.findIndex(item => item.file.toLowerCase() === file.name.toLowerCase());
+        if (matchedIndex === -1 && i < archiveItems.length) {
+          matchedIndex = i;
+        }
+        if (matchedIndex !== -1) {
+          const url = URL.createObjectURL(file);
+          customBlobUrls[matchedIndex] = url;
+          const archImg = document.getElementById('archImg' + matchedIndex);
+          const archMiss = document.getElementById('archMiss' + matchedIndex);
+          if (archImg) {
+            archImg.style.display = 'block';
+            archImg.src = url;
+          }
+          if (archMiss) {
+            archMiss.style.display = 'none';
+          }
+        }
+      });
+
+      updateMonitor();
+      showToast(`${files.length} PHOTO(S) LOADED INTO PORTFOLIO`);
+    });
+
+    // Lightbox Functions
+    function openLightbox(idx) {
+      const item = archiveItems[idx];
+      document.getElementById('lbCode').textContent = 'ARCHIVE FRAME // ' + item.file;
+      document.getElementById('lbTitle').textContent = item.title;
+      document.getElementById('lbNotes').textContent = item.notes;
+      document.getElementById('lbImage').src = customBlobUrls[idx] || item.file;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Copy Utility & Toast
+    function copyText(text, label) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(label || 'COPIED TO CLIPBOARD');
+      }).catch(() => {
+        showToast(text);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
