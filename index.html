@@ -1308,10 +1308,6 @@
     </div>
   </header>
 
-  <!-- Hidden File Inputs for Instant Local Photo Preview -->
-  <input type="file" id="profileFileInput" accept="image/*" style="display:none" />
-  <input type="file" id="galleryFileInput" accept="image/*" multiple style="display:none" />
-
   <!-- ==================== 01. HOME ==================== -->
   <section id="home" class="hero-section">
     <div class="bg-marquee-wrap" aria-hidden="true">
@@ -1375,9 +1371,6 @@
             <span class="section-tag" style="margin-bottom:0.2rem;">STUDENT IDENTITY // 2026</span>
             <h3>ILHAM BINTANG</h3>
             <p>B.A. Candidate in English Literature &bull; Freelance Visual Media Creator</p>
-            <button type="button" class="btn-outline btn-sm" onclick="document.getElementById('profileFileInput').click()">
-              LOAD PROFILE PHOTO (.PNG)
-            </button>
           </div>
         </div>
 
@@ -1391,8 +1384,8 @@
           <div class="monitor-screen">
             <img id="monitorImg" src="1000076769.jpg" alt="Color Grading Preview" onerror="handleMonitorImgError(this)" />
             <div class="monitor-missing-msg" id="monitorMissing">
-              <strong>WAITING FOR LOCAL FILE: <span id="missingNameSpan">1000076769.jpg</span></strong>
-              <span>Place your 6 .jpg files alongside index.html or click below to preview from your device.</span>
+              <strong>PREVIEW UNAVAILABLE: <span id="missingNameSpan">1000076769.jpg</span></strong>
+              <span>The portfolio image could not be loaded.</span>
             </div>
             <div class="monitor-hud">
               <div class="hud-row">
@@ -1423,9 +1416,6 @@
               <button type="button" class="chip-btn" data-lut="navy">NOIR</button>
             </div>
 
-            <button type="button" class="btn-primary btn-sm" onclick="document.getElementById('galleryFileInput').click()">
-              LOAD MY PHOTOS (.JPG)
-            </button>
           </div>
         </div>
       </div>
@@ -1962,9 +1952,6 @@
         <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--peach-muted);">
           LOCAL ARCHIVE STATUS: <strong style="color: var(--peach);">6 ORIGINAL FRAMES (.JPG)</strong> &mdash; Click any card to inspect
         </div>
-        <button type="button" class="btn-primary btn-sm" onclick="document.getElementById('galleryFileInput').click()">
-          LOAD ALL 6 PHOTOS FROM DEVICE (.JPG)
-        </button>
       </div>
 
       <div class="photo-grid" id="photoGrid">
@@ -2221,8 +2208,6 @@
 
     let currentFrameIndex = 0;
     let currentLut = 'final';
-    const customBlobUrls = {};
-
     // Scroll Progress & Active Nav Highlight
     const scrollProgress = document.getElementById('scrollProgress');
     const sections = document.querySelectorAll('section[id]');
@@ -2355,7 +2340,7 @@
       monitorImg.dataset.triedUpper = '';
       monitorImg.style.display = 'block';
       monitorMissing.style.display = 'none';
-      monitorImg.src = customBlobUrls[currentFrameIndex] || item.file;
+      monitorImg.src = item.file;
       monitorImg.style.filter = lutFilters[currentLut] || 'none';
 
       document.querySelectorAll('#frameSelector .chip-btn').forEach((btn, idx) => {
@@ -2380,53 +2365,13 @@
       }
     });
 
-    // Local File Loaders for Instant Preview
-    document.getElementById('profileFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      const portraitImg = document.getElementById('heroPortraitImg');
-      portraitImg.style.display = 'block';
-      portraitImg.src = url;
-      document.getElementById('portraitFallback').style.display = 'none';
-      showToast('PROFILE PHOTO LOADED');
-    });
-
-    document.getElementById('galleryFileInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files);
-      if (!files.length) return;
-
-      files.forEach((file, i) => {
-        let matchedIndex = archiveItems.findIndex(item => item.file.toLowerCase() === file.name.toLowerCase());
-        if (matchedIndex === -1 && i < archiveItems.length) {
-          matchedIndex = i;
-        }
-        if (matchedIndex !== -1) {
-          const url = URL.createObjectURL(file);
-          customBlobUrls[matchedIndex] = url;
-          const archImg = document.getElementById('archImg' + matchedIndex);
-          const archMiss = document.getElementById('archMiss' + matchedIndex);
-          if (archImg) {
-            archImg.style.display = 'block';
-            archImg.src = url;
-          }
-          if (archMiss) {
-            archMiss.style.display = 'none';
-          }
-        }
-      });
-
-      updateMonitor();
-      showToast(`${files.length} PHOTO(S) LOADED INTO PORTFOLIO`);
-    });
-
     // Lightbox Functions
     function openLightbox(idx) {
       const item = archiveItems[idx];
       document.getElementById('lbCode').textContent = 'ARCHIVE FRAME // ' + item.file;
       document.getElementById('lbTitle').textContent = item.title;
       document.getElementById('lbNotes').textContent = item.notes;
-      document.getElementById('lbImage').src = customBlobUrls[idx] || item.file;
+      document.getElementById('lbImage').src = item.file;
       document.getElementById('lightboxModal').classList.add('open');
     }
 
